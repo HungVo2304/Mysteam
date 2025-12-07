@@ -1,0 +1,18 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+}
+
+main {
+    width: 100%;
+}
+
+#root {
+    font-family: sans-serif, serif;
+    height: 100vh;
+}

@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background-color: #637080;
+    }
+</style>
+<script>
+
+    const Checkout = () => {
+        const items = {{ items_json|safe }}.map(i => i.fields);
+        fetch('{% url 'store:checkout' %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}',
+            },
+            body: JSON.stringify(
+                {
+                    price: {{ total }},
+                    items
+                }
+            )
+        }).then(() => location.reload())
+    }
+
+</script>
+{% include 'navbar.html' %}
+<div class="container rounded-4 border border-2 p-3 mt-4 bg-light">
+    <div class="row">
+        <div class="col-8">
+            <h4>Billing address</h4>
+            
+            <div class="row g-3">
+                <div class="col-lg-6 col-md-12">
+                    <label for="firstName" class="form-label">First name</label>
+                    <input type="text" class="form-control" id="firstName" placeholder="" value="{{ user.first_name }}"
+                        required="">
+                    <div class="invalid-feedback">
+                        Valid first name is required.
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-12">
+                    <label for="lastName" class="form-label">Last name</label>
+                    <input type="text" class="form-control" id="lastName" placeholder="" value="{{ user.last_name }}"
+                        required="">
+                    <div class="invalid-feedback">
+                        Valid last name is required.
+                    </div>
+                </div>
+                <div class="col-12">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="you@example.com"
+                        value="{{ user.email }}" required="">
+                    <div class="invalid-feedback">
+                        Valid email is required.
+                    </div>
+                </div>
+                <div class="col-12">
+                    <label for="address" class="form-label">Address</label>
+                    <input type="address" class="form-control" id="address" placeholder="" value="{{ user.address }}"
+                        required="">
+                </div>
+                <div class="col-12">
+                    <label for="address2" class="form-label">Address 2 (Optional)</label>
+                    <input type="address2" class="form-control" id="email" placeholder="" value="">
+                </div>
+                <div class="col-12">
+                    <label for="phone" class="form-label">Phone number</label>
+                    <input type="text" class="form-control" id="phone" placeholder="" value="{{ user.phone_number }}">
+                    <div class="invalid-feedback">
+                        Valid phone is required.
+                    </div>
+                </div>
+                <hr class="my-4">
+                <button class="btn btn-primary" onclick="Checkout()">Pay for order</button>
+            </div>
+        </div>
+        <div class="col-4"> 
+            <h4 class="text-primary">Your order</h4>
+            {% for item in items %}
+            <div class="list-group ">
+                <div class="list-group-item d-flex justify-content-between mb-1">
+                    <div class="d-flex grid gap-3">
+                        <div class="col-md-2 col-lg-3 col-xl-3">
+                            <img src="{{ item.product.image.url }}" class="img-fluid rounded-3" alt="Cotton T-shirt">
+                        </div>
+                        <div>
+                            <h5 class="text-black">{{ item.product.name }}</h5>
+                            <h6 class="text-muted mb-0">{{ item.product.price }}</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-lg-3 col-xl-3">
+
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{ item.quantity }}
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+            {% empty %}
+            <p>No products yet.</p>
+            {% endfor %}
+            <div class="d-flex justify-content-between mb-5">
+                <h5 class="text-uppercase">Total price : </h5>
+                <h5>{{ total }} đ</h5>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

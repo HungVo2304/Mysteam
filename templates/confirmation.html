@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Confirmation{% endblock %}
+
+{% block content %}
+
+{% include 'navbar.html' %}
+<style>
+    body {
+        background-color: #637080;
+    }
+</style>
+<script>
+    const Confirm = () => {
+        fetch('{% url 'store:confirmation' %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}',
+            },
+            body: JSON.stringify(
+                {
+                    
+                }
+            )
+        })
+    }
+</script>
+<p class="fs-1 text-center" >Thank you for your confirmation.</p>
+<img src="https://i.pinimg.com/736x/79/88/e0/7988e07fafa8fc3b73ed76e4cbdd573e.jpg" class="rounded mx-auto d-block" style="height: 400px;width: 400px;" alt="">
+<a type="button" class="btn btn-primary" onclick="Confirm()" href="http://localhost:8000/confirmation/">confirm</a>
+{% endblock %}

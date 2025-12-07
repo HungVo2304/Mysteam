@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Order{% endblock %}
+
+{% block content %}
+{% include 'navbar.html' %}
+<h1 style="margin: 10px 15px;">Your order </h1>
+<div class="accordion accordion-flush border border-5 rounded" id="accordionFlushExample" style="margin: 0 15px;">
+    {% for order in orders %}
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                {{ order.created_date }}
+            </button>
+        </h2>
+        <div id="flush-collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+            <div class="accordion-body">
+                <ul class="list-group">
+                    <li class="list-group-item d-flex justify-content-between rounded-3 mt-2">
+                        {% for item in order.order_details.all %}
+                        <div class="d-flex">
+                            <img class="rounded-3" height="50" src="{{ item.product.image.url }}" alt="">
+                            <div>
+                                <h6 class="mx-2">{{ item.product.name }}</h6>
+                                <span class="m-2 text-muted">{{ item.product.price }}</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="badge bg-primary rounded-pill">{{ item.quantity }}</span>
+                        </div>
+                        
+                        {% endfor %}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+        <p>No order yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

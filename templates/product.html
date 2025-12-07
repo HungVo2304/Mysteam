@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}product{% endblock %}
+
+{% block content %}
+{% include 'navbar.html' %}
+<style>
+    body{
+        font-family: "Copperplate", fantasy;
+        background-color: #21384a;
+    }
+    
+</style>
+<script>
+    const addcomment = () => {
+        fetch('{% url 'store:productview' product.id %}', {
+                    method: 'POST', 
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken' : '{{ csrf_token }}',
+                    },
+                    body: JSON.stringify(
+                        {
+                            content : document.querySelector("#content").value,
+                            product_id : {{ product.id }}
+                        }
+                    )
+                }).then(() => location.reload())
+    }
+
+</script>
+<div class="text-white m-5">
+    <h1 style="font-size: 70px;">{{ product.name}}</h1>
+    <div class="row w-100">
+        <div class="col-8">
+            <iframe class="w-100" height="500" src="{{ product.video }}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="col-4">
+            <img class="img-fluid" style="height: 500px; border:5px solid #637080; border-radius: 5px;" src="{{ product.image.url }}" alt="">
+        </div>
+    </div>
+    <div class="row w-100 mt-3">
+        <div class="col-8">
+            {{ product.description }}
+        </div>
+        <div class="col-4">
+            <div class="d-flex ">
+                <button onclick="addToCart({{ product.id }})">  Add to cart  </button>
+                <button><a href="{% url 'store:home' %}">  Return to home  </a></button>
+            </div>
+
+        </div>
+    </div>
+
+    <h1>Write your comment</h1>
+    <div class="row w-100 mt-3">
+        <div class="col-8">
+            <div class="input-group mb-3">
+                <span class="input-group-text" id="basic-addon1">Review</span>
+                <input id="content" type="text" class="form-control" placeholder="comment" aria-label="comment" aria-describedby="basic-addon1">
+                <button type="button" class="btn btn-outline-secondary" onclick="addcomment()">Post</button>
+            </div>
+        </div>
+    </div>  
+    <h1>Comments</h1>
+    <div class="row w-100 mt-2">
+        {% for comment in comments %}
+            <div class="d-flex">
+                <img src="https://cdn.sforum.vn/sforum/wp-content/uploads/2023/10/avatar-trang-4.jpg" style="height: 65px; border-radius: 50%;"  alt="">
+            
+                <div class="px-2">
+                    <p class="" style="color: rgba(255, 0, 0, 0.724);">{{ comment.user.username }}</p>
+                    <p>{{ comment.content }}</p>
+                </div>
+            </div>
+        {% empty %}
+            <h5>No review yet</h5>
+        {% endfor %}
+    </div>
+</div>
+
+
+{% endblock %}

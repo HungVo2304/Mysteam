@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body style="background-color: #07161c; color: #fff">
+    <h1>Hello {{ username }}</h1>
+    <h3>Thank you for your recent transaction on MySteam.</h3>
+    <!-- <img src="https://img.freepik.com/free-vector/thank-you-placard-concept-illustration_114360-13436.jpg" alt=""> -->
+    <h5>The items below are what you have purchased.</h5>
+    <ul>
+        {% for item in items %}
+        <li>
+            <div class="col">
+                <div class="card" style="background: #414147">
+                    <!-- <img src="{{ product.image.url }}" class="card-img-top" alt="..." style="height: 450px"> -->
+                    <div class="card-body">
+                        <a class="text-decoration-none">
+                            <h5 class="card-title text-light ">{{ item.product.name }}</h5>
+                        </a>
+                        <p class="card-text text-success fw-bold">{{ item.product.price }}VND</p>
+                        <a type="button" class="btn btn-primary" href="http://localhost:8000/confirmation/">confirmation link</a>
+                    </div>
+                </div>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+
+</html>

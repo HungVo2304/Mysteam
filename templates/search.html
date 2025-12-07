@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Search{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background-color: #637080;
+    }
+</style>
+{% include 'navbar.html' %}
+<div class="container">
+    <h1 class="text-light my-3">Search results : </h1>
+    <div class="container row row-cols-4 g-3 mx-auto">
+        {% for product in products %}
+            <div class="col">
+                <div class="card" style="background: #21384a">
+                    <img src="{{ product.image.url }}" class="card-img-top" alt="..." style="height: 450px">
+                    <div class="card-body">
+                        <a href="{% url 'store:productview' product.id %}" class="text-decoration-none">
+                        <h5 class="card-title text-light ">{{ product.name }}</h5>
+                        </a>
+                        <p class="card-text text-success fw-bold">{{ product.price }}VND</p>
+                        <a href="#" class="btn btn-primary btn-add-to-cart" onclick="addToCart({{ product.id }})">Add to cart</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>No products related found.</p>
+        {% endfor %}
+    </div>
+
+    <ul class="pagination d-flex justify-content-center my-3">
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+            <a style="background-color: #21384a;" class="page-link text-light"
+               href="?page=1">&laquo; first</a>
+        </li>
+        <li class="page-item">
+            <a style="background-color: #21384a;" class="page-link text-light"
+               href="?page={{ page_obj.previous_page_number }}">Previous</a>
+        </li>
+        {% endif %}
+        <li class="page-item active" aria-current="page">
+            <a class="page-link" href="#">{{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</a>
+        </li>
+        {% if page_obj.has_next %}
+        <li class="page-item">
+            <a style="background-color: #21384a;" class="page-link text-light"
+               href="?page={{ page_obj.next_page_number }}">next</a>
+        </li>
+        <li class="page-item">
+            <a style="background-color: #21384a;" class="page-link text-light"
+               href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+        </li>
+        {% endif %}
+    </ul>
+</div>
+{% endblock %}
